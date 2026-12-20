@@ -117,14 +117,14 @@ function renderBookDetails(container: HTMLElement, details: BookDetails): void {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Відкрити на Open Library ↗
+            Переглянути джерело ↗
           </a>
           <a class="btn btn-secondary" href="catalog.html">← Повернутися до каталогу</a>
         </div>
 
         <section class="detail-section" aria-labelledby="description-heading">
           <h2 id="description-heading">Опис</h2>
-          <p>${escapeHtml(details.description ?? 'Опис для цього видання наразі відсутній у базі Open Library.')}</p>
+          <p>${escapeHtml(details.description ?? 'Опис для цього видання наразі відсутній.')}</p>
         </section>
 
         ${subjectsMarkup}

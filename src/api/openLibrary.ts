@@ -61,13 +61,13 @@ async function fetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {
       throw error;
     }
     throw new ApiError(
-      'Не вдалося підключитися до Open Library API. Перевірте інтернет-з’єднання та спробуйте ще раз.',
+      'Не вдалося завантажити дані. Перевірте інтернет-з’єднання та спробуйте ще раз.',
     );
   }
 
   if (!response.ok) {
     throw new ApiError(
-      `Сервер Open Library повернув помилку (${response.status}). Спробуйте пізніше.`,
+      `Сервер повернув помилку (${response.status}). Спробуйте пізніше.`,
       response.status,
     );
   }

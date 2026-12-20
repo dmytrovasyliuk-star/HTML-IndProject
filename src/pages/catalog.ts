@@ -185,7 +185,7 @@ function initCatalogPage(): void {
     activeController = new AbortController();
 
     if (statusEl) {
-      statusEl.textContent = 'Пошук книжок у Open Library...';
+      statusEl.textContent = 'Пошук книжок...';
     }
     paginationEl.innerHTML = '';
     renderSkeletonGrid(resultsEl, 8);
