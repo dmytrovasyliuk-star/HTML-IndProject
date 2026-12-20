@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Каталог книжок «Читальня» — пошук, фільтрація за жанрами, перегляд детальної інформації та збереження обраних книг через Open Library API."
+    />
+    <title>Читальня — Каталог книжок | Головна</title>
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-icon" aria-hidden="true">📚</span>
+          <span>Читальня</span>
+        </a>
+
+        <div class="nav-group">
+          <nav aria-label="Головна навігація">
+            <ul class="nav-list">
+              <li>
+                <a class="nav-link" href="index.html" aria-current="page">Головна</a>
+              </li>
+              <li>
+                <a class="nav-link" href="catalog.html">Каталог</a>
+              </li>
+              <li>
+                <a class="nav-link" href="catalog.html?favorites=1">
+                  Обрані
+                  <span class="badge" id="nav-favorites-count" aria-label="кількість обраних книг">
+                    0
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="theme-toggle"
+            aria-pressed="false"
+            aria-label="Перемкнути тему оформлення"
+          >
+            🌙 Тема
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <section class="hero" aria-labelledby="hero-heading">
+        <span class="hero-eyebrow">Open Library REST API</span>
+        <h1 id="hero-heading" class="hero-title">Відкривайте світ книжок у сучасному каталозі</h1>
+        <p class="hero-subtitle">
+          Шукайте видання за назвою, автором чи темою, фільтруйте за жанрами, вивчайте детальні
+          описи та зберігайте улюблені книги до власної добірки.
+        </p>
+
+        <form
+          class="hero-search-form"
+          id="hero-search-form"
+          action="catalog.html"
+          method="get"
+          role="search"
+        >
+          <label class="sr-only" for="hero-search-input">Пошук книжок за назвою або автором</label>
+          <input
+            class="input-field"
+            id="hero-search-input"
+            name="q"
+            type="search"
+            placeholder="Наприклад: Dune, Тарас Шевченко, Clean Code..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Знайти книги</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="genres-heading">
+        <div class="section-header">
+          <h2 id="genres-heading" class="section-title">Популярні напрями</h2>
+          <p class="section-subtitle">Швидкий перехід до каталогу за обраною темою</p>
+        </div>
+
+        <div class="genre-grid">
+          <a class="genre-card" href="catalog.html?genre=fiction">
+            <span class="genre-card-title">Художня література</span>
+            <span class="genre-card-desc">Світова класика та сучасні романи</span>
+          </a>
+          <a class="genre-card" href="catalog.html?genre=science_fiction">
+            <span class="genre-card-title">Наукова фантастика</span>
+            <span class="genre-card-desc">Космос, майбутнє та технології</span>
+          </a>
+          <a class="genre-card" href="catalog.html?genre=fantasy">
+            <span class="genre-card-title">Фентезі</span>
+            <span class="genre-card-desc">Магічні світи та епічні саги</span>
+          </a>
+          <a class="genre-card" href="catalog.html?genre=mystery">
+            <span class="genre-card-title">Детектив</span>
+            <span class="genre-card-desc">Розслідування та інтриги</span>
+          </a>
+          <a class="genre-card" href="catalog.html?genre=history">
+            <span class="genre-card-title">Історія</span>
+            <span class="genre-card-desc">Події, біографії та цивілізації</span>
+          </a>
+          <a class="genre-card" href="catalog.html?genre=programming">
+            <span class="genre-card-title">Програмування</span>
+            <span class="genre-card-desc">Алгоритми, архітектура та веб</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="featured-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="featured-heading" class="section-title">Рекомендована добірка</h2>
+            <p class="section-subtitle">Актуальні видання з Open Library</p>
+          </div>
+          <a class="btn btn-secondary" href="catalog.html">Увесь каталог →</a>
+        </div>
+
+        <div id="featured-books-container" aria-live="polite" aria-busy="true"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Читальня — навчальний вебзастосунок «Каталог книжок».</p>
+        <p>
+          Дані надано
+          <a
+            href="https://openlibrary.org/developers/api"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Library API
+          </a>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/pages/home.ts"></script>
+  </body>
+</html>
